@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dr.miladkouhzadi | دستیار مطب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#183047;font-family:Tahoma,Arial,sans-serif}.top{background:#0d5265;color:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-size:22px;font-weight:bold}.sub{opacity:.85;font-size:13px;margin-top:8px}.tag{background:#ffffff20;padding:9px 14px;border-radius:20px;font-size:12px}.wrap{max-width:1100px;margin:28px auto;padding:0 16px}.notice{background:#fff4dc;border:1px solid #f1d69b;padding:13px 16px;border-radius:12px;color:#79531b;font-size:13px;line-height:1.8;margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid #e2eaf0;border-radius:15px;padding:18px;box-shadow:0 5px 18px #18304708}.stat b{font-size:26px;display:block;color:#0d7180;margin-top:8px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel h2{font-size:17px;margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:7px;color:#506579}input,select,textarea{width:100%;border:1px solid #d5e0e8;border-radius:9px;padding:11px;font:14px Tahoma;background:#fff;color:#183047}textarea{min-height:90px;resize:vertical}.btn{background:#087989;color:#fff;border:0;border-radius:9px;padding:11px 18px;font:14px Tahoma;cursor:pointer}.btn.secondary{background:#e8f2f4;color:#0d5265}.search{margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:10px 7px;border-bottom:1px solid #edf1f4}th{color:#62788a;font-weight:normal}.empty{color:#8293a0;text-align:center;padding:22px}.foot{text-align:center;color:#8192a0;font-size:12px;padding:24px}@media(max-width:760px){.layout{grid-template-columns:1fr}.top{padding:20px}}
+</style></head>
+<body>
+<header class="top"><div><div class="brand">dr.miladkouhzadi</div><div class="sub">سامانه نمایشی مدیریت مطب و ثبت مراجعات</div></div><span class="tag">نسخه آزمایشی</span></header>
+<main class="wrap">
+<div class="notice">توجه: این نسخه فقط برای نمایش و آزمایش است. اطلاعات در همین مرورگر ذخیره می‌شود؛ اطلاعات واقعی بیماران یا اطلاعات پزشکی محرمانه را وارد نکنید. این سامانه تشخیص یا تجویز پزشکی انجام نمی‌دهد.</div>
+<section class="stats"><div class="stat">تعداد مراجعات ثبت‌شده<b id="total">۰</b></div><div class="stat">شدید<b id="severe">۰</b></div><div class="stat">متوسط<b id="moderate">۰</b></div></section>
+<div class="layout">
+<section class="panel"><h2>ثبت مراجعه جدید</h2>
+<form id="visitForm">
+<div class="field"><label>نام نمایشی بیمار</label><input id="name" required placeholder="مثلاً بیمار آزمایشی ۱"></div>
+<div class="field"><label>سن</label><input id="age" type="number" min="0" max="120" placeholder="سن"></div>
+<div class="field"><label>شدت وضعیت گزارش‌شده</label><select id="severity"><option value="خفیف">خفیف</option><option value="متوسط">متوسط</option><option value="شدید">شدید</option></select></div>
+<div class="field"><label>علائم گزارش‌شده</label><textarea id="symptoms" placeholder="علائم را وارد کنید..."></textarea></div>
+<button class="btn" type="submit">ثبت مراجعه</button> <button class="btn secondary" type="reset">پاک کردن فرم</button>
+</form></section>
+<section class="panel"><h2>سوابق مراجعات</h2><input class="search" id="search" placeholder="جستجو بر اساس نام..."><div style="overflow:auto"><table><thead><tr><th>نام</th><th>سن</th><th>شدت</th><th>علائم</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty">هنوز مراجعه‌ای ثبت نشده است.</div></section>
+</div><div class="foot">dr.miladkouhzadi · نسخه نمایشی آموزشی</div></main>
+<script>
+const key='clinic_demo_visits_v1';let visits=[];try{visits=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function render(){document.getElementById('total').textContent=fa(visits.length);document.getElementById('severe').textContent=fa(visits.filter(v=>v.severity==='شدید').length);document.getElementById('moderate').textContent=fa(visits.filter(v=>v.severity==='متوسط').length);const q=document.getElementById('search').value.trim().toLowerCase();const filtered=visits.filter(v=>v.name.toLowerCase().includes(q));document.getElementById('rows').innerHTML=filtered.map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+esc(v.age||'—')+'</td><td>'+esc(v.severity)+'</td><td>'+esc(v.symptoms||'—')+'</td></tr>').join('');document.getElementById('empty').style.display=filtered.length?'none':'block'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('visitForm').addEventListener('submit',e=>{e.preventDefault();visits.unshift({name:document.getElementById('name').value,age:document.getElementById('age').value,severity:document.getElementById('severity').value,symptoms:document.getElementById('symptoms').value});localStorage.setItem(key,JSON.stringify(visits));e.target.reset();render()});
+document.getElementById('search').addEventListener('input',render);render();
+</script></body></html>

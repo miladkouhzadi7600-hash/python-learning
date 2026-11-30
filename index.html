@@ -50,7 +50,25 @@
 <div class="field"><label>انتخاب قالب برای پیش‌نویس مراجعه</label><select id="templateSelect"><option value="">یک قالب انتخاب کنید</option></select></div>
 <button class="btn secondary" type="button" id="applyTemplate">انتقال به فرم مراجعه</button>
 <div id="templateList" style="margin-top:14px"></div>
-</div></div></section></div><div class="foot">dr.miladkouhzadi · نسخه نمایشی آموزشی</div></main>
+</div></div></section>
+<section class="panel" style="grid-column:1/-1">
+<h2>بانک اطلاعات بیماری‌ها و داروها</h2>
+<p style="font-size:13px;line-height:1.9;color:#79531b;background:#fff4dc;padding:10px;border-radius:9px">فهرست‌ها برای جست‌وجو و تکمیل اطلاعات هستند؛ ارتباط درمانی بین بیماری و دارو تعریف نشده و هیچ دارو، دوز یا درمانی را توصیه نمی‌کنند. انتخاب و تجویز فقط بر عهده پزشک است.</p>
+<div class="toolbar">
+<button class="btn" type="button" id="diseaseTabBtn">تب بیماری‌ها</button>
+<button class="btn secondary" type="button" id="medicineTabBtn">تب داروها</button>
+</div>
+<div id="diseaseTab">
+<h3 style="font-size:15px">فهرست بیماری‌ها و علت‌های مراجعه</h3>
+<div class="toolbar"><input id="diseaseSearch" placeholder="نام بیماری را جست‌وجو کنید..."><button class="btn" type="button" id="diseaseSearchBtn">جست‌وجو</button></div>
+<div id="diseaseResults" style="line-height:2"></div>
+</div>
+<div id="medicineTab" style="display:none">
+<h3 style="font-size:15px">فهرست نام ژنریک داروها</h3>
+<div class="toolbar"><input id="medicineSearch" placeholder="نام دارو را جست‌وجو کنید..."><button class="btn" type="button" id="medicineSearchBtn">جست‌وجو</button></div>
+<div id="medicineResults" style="line-height:2"></div>
+</div>
+</section></div><div class="foot">dr.miladkouhzadi · نسخه نمایشی آموزشی</div></main>
 <script>
 const key='clinic_demo_visits_v1';let visits=[];try{visits=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
@@ -66,6 +84,18 @@ function renderTemplates(){const sel=document.getElementById('templateSelect');c
 function deleteTemplate(id){const decoded=decodeURIComponent(id);templates=templates.filter(t=>t.id!==decoded);localStorage.setItem(catalogKey,JSON.stringify(templates));renderTemplates()}
 document.getElementById('saveTemplate').addEventListener('click',()=>{const disease=document.getElementById('catalogDisease').value.trim(),medication=document.getElementById('catalogMedication').value.trim();if(!disease||!medication){alert('نام بیماری و نام دارو را وارد کنید.');return}templates.push({id:String(Date.now())+Math.random().toString(16).slice(2),disease,medication,dose:document.getElementById('catalogDose').value.trim(),route:document.getElementById('catalogRoute').value.trim(),frequency:document.getElementById('catalogFrequency').value.trim(),duration:document.getElementById('catalogDuration').value.trim(),instructions:document.getElementById('catalogInstructions').value.trim()});localStorage.setItem(catalogKey,JSON.stringify(templates));['catalogDisease','catalogMedication','catalogDose','catalogRoute','catalogFrequency','catalogDuration','catalogInstructions'].forEach(id=>document.getElementById(id).value='');renderTemplates();alert('قالب آزمایشی ذخیره شد. این قالب توصیه پزشکی یا نسخه خودکار نیست.')});
 document.getElementById('applyTemplate').addEventListener('click',()=>{const t=templates.find(x=>x.id===document.getElementById('templateSelect').value);if(!t){alert('ابتدا یک قالب انتخاب کنید.');return}document.getElementById('disease').value=t.disease;document.getElementById('medication').value=t.medication;document.getElementById('dose').value=t.dose;document.getElementById('frequency').value=t.frequency;document.getElementById('duration').value=t.duration;document.getElementById('instructions').value=[t.route,t.instructions].filter(Boolean).join(' — ');document.getElementById('doctorApproval').checked=false;alert('قالب فقط به‌صورت پیش‌نویس منتقل شد. پزشک باید تمام موارد را بررسی و در صورت تأیید، تیک تأیید نسخه را فعال کند.');document.getElementById('visitForm').scrollIntoView({behavior:'smooth'})});
+
+
+const diseaseDirectory=['سرماخوردگی','آنفلوانزا','گلودرد','سینوزیت','سرفه','آسم','فشار خون بالا','دیابت نوع ۲','چربی خون بالا','کم‌خونی','کم‌کاری تیروئید','پرکاری تیروئید','ریفلاکس معده','ورم معده','یبوست','اسهال','عفونت ادراری','سنگ کلیه','کمردرد','درد مفاصل','آرتروز','میگرن','سردرد','حساسیت فصلی','کهیر','اگزما','آکنه','عفونت پوستی','اضطراب','بی‌خوابی','کم‌آبی بدن','تب','چاقی','پوکی استخوان','التهاب گوش','التهاب چشم'];
+const medicineDirectory=['استامینوفن (پاراستامول)','ایبوپروفن','ناپروکسن','آموکسی‌سیلین','آزیترومایسین','سفالکسین','مترونیدازول','سیتریزین','لوراتادین','فکسوفنادین','امپرازول','فاموتیدین','متفورمین','لوزارتان','آملودیپین','آتورواستاتین','لووتیروکسین','سالبوتامول','بودزوناید','هیدروکورتیزون موضعی','کلوتریمازول موضعی','ORS (محلول خوراکی جبران آب و املاح)','فروس سولفات','ویتامین D3','اسید فولیک'];
+function showDirectory(list,target,query){const q=(query||'').trim().toLocaleLowerCase('fa');const found=list.filter(x=>x.toLocaleLowerCase('fa').includes(q));document.getElementById(target).innerHTML=found.length?found.map(x=>'<div style="padding:8px 10px;border-bottom:1px solid #edf1f4">'+esc(x)+'</div>').join(''):'<div class="empty">موردی پیدا نشد.</div>'}
+document.getElementById('diseaseTabBtn').addEventListener('click',()=>{document.getElementById('diseaseTab').style.display='block';document.getElementById('medicineTab').style.display='none';document.getElementById('diseaseTabBtn').className='btn';document.getElementById('medicineTabBtn').className='btn secondary'});
+document.getElementById('medicineTabBtn').addEventListener('click',()=>{document.getElementById('diseaseTab').style.display='none';document.getElementById('medicineTab').style.display='block';document.getElementById('medicineTabBtn').className='btn';document.getElementById('diseaseTabBtn').className='btn secondary'});
+document.getElementById('diseaseSearchBtn').addEventListener('click',()=>showDirectory(diseaseDirectory,'diseaseResults',document.getElementById('diseaseSearch').value));
+document.getElementById('medicineSearchBtn').addEventListener('click',()=>showDirectory(medicineDirectory,'medicineResults',document.getElementById('medicineSearch').value));
+document.getElementById('diseaseSearch').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('diseaseSearchBtn').click()});
+document.getElementById('medicineSearch').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('medicineSearchBtn').click()});
+showDirectory(diseaseDirectory,'diseaseResults','');showDirectory(medicineDirectory,'medicineResults','');
 
 renderTemplates();document.getElementById('search').addEventListener('input',render);document.getElementById('diseaseFilter').addEventListener('change',render);document.getElementById('pdfBtn').addEventListener('click',()=>window.print());render();
 </script></body></html>

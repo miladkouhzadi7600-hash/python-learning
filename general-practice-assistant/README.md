@@ -1,30 +1,34 @@
-# AI General Practitioner Assistant (Prototype)
+# دستیار مطب پزشک عمومی (پروتوتایپ آموزشی)
 
-A beginner-friendly Python project for learning GitHub and building a **clinical decision-support prototype** for a general-practice clinic.
+پروژه آموزشی Python برای تمرین برنامه‌نویسی و ساخت نمونه اولیه سیستم مدیریت مراجعه‌های مطب.
 
-## Safety
-- Educational/demo prototype only; not for clinical use.
-- It does not diagnose, prescribe, or replace a licensed clinician.
-- No real patient information should be entered.
-- Emergency warning signs prompt urgent evaluation.
-- Any medication suggestion in future versions must be reviewed by a clinician and grounded in trusted medical sources.
+## هشدار ایمنی و حریم خصوصی
+- فقط برای یادگیری و تست با داده‌های ساختگی.
+- برای تشخیص یا درمان واقعی استفاده نشود.
+- اطلاعات واقعی و قابل شناسایی بیماران وارد نکنید.
+- تشخیص، نسخه‌نویسی و تصمیم درمانی خودکار انجام نمی‌شود.
+- فهرست هشدارها ناقص است؛ به آن برای رد یا تأیید اورژانس تکیه نکنید.
+- نسخه‌های بعدی پیشنهادهای AI را صرفاً به‌عنوان کمک‌تصمیم‌گیری برای بررسی پزشک طراحی می‌کنند.
 
-## Current prototype
-- Collects a demo patient's name, age, and symptoms.
-- Allows severity selection (mild / moderate / severe).
-- Displays cautious, general guidance and safety warnings.
-- Stores no patient data.
+## امکانات نسخه ۲
+- منوی فارسی
+- ثبت مراجعه آزمایشی (نام، سن، علائم، شدت)
+- جستجوی پرونده با نام
+- فهرست مراجعه‌ها
+- ذخیره محلی SQLite
+- پیام‌های هشدار ابتدایی (نمونه و ناقص)
 
-## Run
-Python 3.8+:
+## اجرا
+Python 3.8 یا جدیدتر:
 ```bash
 python main.py
 ```
+برنامه دیتابیس آزمایشی `clinic_demo.db` را در پوشه اجرا ایجاد می‌کند.
 
-## Planned roadmap
-1. Console prototype
-2. Patient record management using SQLite (demo data only)
-3. Visit history and printable visit summary
-4. Symptom guidance based on reviewed medical references
-5. AI integration for summarizing notes (not autonomous diagnosis/prescribing)
-6. User interface and privacy/security review
+## نقشه راه
+1. منوی فارسی و ثبت مراجعه (فعلی)
+2. بهبود اعتبارسنجی و مدیریت پرونده
+3. ساخت گزارش خلاصه مراجعه
+4. UI گرافیکی
+5. اتصال AI برای خلاصه‌سازی شرح حال و ارائه اطلاعات عمومی بر پایه منابع معتبر، با تأیید پزشک
+6. امنیت، کنترل دسترسی، رمزنگاری و بررسی حریم خصوصی پیش از هر کاربرد واقعی

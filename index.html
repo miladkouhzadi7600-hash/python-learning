@@ -21,10 +21,10 @@
 </div>
 <div class="actions"><button class="btn" type="submit">بررسی علائم و ساخت گزارش</button><button class="btn light" type="reset">پاک کردن اطلاعات</button></div>
 </form></section>
-<section class="card result" id="out"><h2>گزارش بیمار و برگه بررسی پزشکی</h2><div id="details"></div><div id="analysis"></div>
+<section class="card result" id="out"><h2>گزارش ارزیابی توسط دستیار هوشمند پزشکی</h2><p class="muted">گزارش خودکار و آموزشی بر اساس اطلاعات انتخاب‌شده؛ این سامانه پزشک واقعی نیست و نسخه پزشکی معتبر صادر نمی‌کند.</p><div id="details"></div><div id="analysis"></div>
 <div class="box"><b>توضیحات خودکار درباره علائم</b><div id="medReview">پس از ثبت علائم، توضیحات ساخته می‌شود.</div></div>
 <div class="box"><b>اطلاعات دارویی بر اساس دسته دسترسی</b><div id="medicineInfo">پس از ثبت اطلاعات بیمار نمایش داده می‌شود.</div><p class="muted">وضعیت «بدون نسخه» در کشورها متفاوت است و به فرآورده و غلظت آن بستگی دارد. این فهرست آموزشی است، نه توصیه به مصرف شخصی. مقدار و مدت مصرف را از بروشور رسمی و داروساز بررسی کنید.</p></div>
-<div class="box"><b>برگه نسخه برای تکمیل پزشک یا داروساز</b><p>نام دارو: __________________________</p><p>مقدار و شکل دارو: __________________________</p><p>تعداد دفعات مصرف: __________________________</p><p>مدت مصرف: __________________________</p><p>دستور و ملاحظات: __________________________</p><p class="muted">این قسمت عمداً خالی است و باید پس از بررسی واقعی بیمار توسط فرد واجد صلاحیت تکمیل شود؛ نسخه یا دستور مصرف خودکار صادر نمی‌شود.</p></div>
+<div class="box"><b>بخش دارویی گزارش هوشمند</b><p>داروهای بدون نسخه و داروهای نیازمند نسخه همراه با کاربردها و هشدارهایشان در بخش «اطلاعات دارویی بر اساس دسته دسترسی» نمایش داده می‌شوند.</p><p>نام دارو، مقدار مصرف، دفعات و مدت درمان برای این بیمار تعیین نمی‌شود؛ این تصمیم به بررسی شرایط فرد و نظر پزشک یا داروساز نیاز دارد.</p></div>
 <div class="muted">این برگه گزارش خودکار علائم است، نه تشخیص قطعی، نظر امضاشده پزشک یا نسخه پزشکی.</div>
 <div class="actions no-print"><button class="btn" type="button" onclick="window.print()">چاپ یا ذخیره گزارش PDF</button><button class="btn light" type="button" id="edit">ویرایش اطلاعات</button></div></section>
 <section class="card"><h2>علائم هشدار اورژانسی</h2><div class="box danger">در صورت تنگی نفس شدید، درد یا فشار قفسه سینه، بیهوشی یا کاهش هوشیاری، تشنج، کبودی لب‌ها، ضعف ناگهانی یک سمت بدن، خونریزی شدید یا تورم زبان و گلو، منتظر گزارش سامانه نمانید و فوراً با اورژانس محل زندگی تماس بگیرید.</div><p class="muted">کودکان، سالمندان، افراد باردار و بیماران دارای بیماری زمینه‌ای ممکن است به ارزیابی زودتر نیاز داشته باشند.</p></section>
@@ -51,7 +51,7 @@ $('f').addEventListener('submit',e=>{
 e.preventDefault();const s=$('symptoms').value.trim(),t=s.toLocaleLowerCase('fa');
 const urgent=red.filter(x=>t.includes(x));
 const hits=patterns.map(p=>({name:p[0],n:p[1].filter(k=>t.includes(k)).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n);
-let h='<p><b>سن:</b> '+safe($('age').value||'ثبت نشده')+'　<b>مدت علائم:</b> '+safe($('duration').value)+'　<b>شدت گزارش‌شده:</b> '+safe($('severity').value)+'</p><p><b>علائم واردشده:</b><br>'+safe(s)+'</p>';
+let h='<p><b>شناسه گزارش:</b> ارزیابی خودکار</p><p><b>سن:</b> '+safe($('age').value||'ثبت نشده')+'　<b>مدت علائم:</b> '+safe($('duration').value)+'　<b>شدت گزارش‌شده:</b> '+safe($('severity').value)+'</p><p><b>علائم گزارش‌شده:</b><br>'+safe(s)+'</p>';
 if($('knownDisease').value.trim())h+='<p><b>بیماری اعلام‌شده توسط بیمار:</b> '+safe($('knownDisease').value)+'</p>';\nif($('history').value.trim())h+='<p><b>بیماری زمینه‌ای:</b> '+safe($('history').value)+'</p>';\nif($('allergy').value.trim())h+='<p><b>حساسیت اعلام‌شده:</b> '+safe($('allergy').value)+'</p>';
 $('details').innerHTML=h;
 const d=$('knownDisease').value;
@@ -64,7 +64,7 @@ if(urgent.length)a+='<div class="box danger"><b>هشدار فوری:</b> عبا�
 if(hits.length)a+='<div class="box"><b>الگوهای احتمالی برای آگاهی، نه تشخیص:</b><ul>'+hits.map(x=>'<li>'+safe(x.name)+'</li>').join('')+'</ul><span class="muted">این تطبیق ساده است؛ بیماری‌های مختلف علائم مشابه دارند و نتیجه قطعی نیست.</span></div>';
 else a+='<div class="box">الگوی مشخصی در فهرست محدود این ابزار پیدا نشد. این موضوع بیماری را رد نمی‌کند.</div>';
 if($('severity').value==='شدید')a+='<div class="box danger">با توجه به شدید اعلام‌شدن علائم، دریافت ارزیابی پزشکی در اسرع وقت توصیه می‌شود.</div>';
-$('analysis').innerHTML=a;$('out').classList.add('show');$('out').scrollIntoView({behavior:'smooth'});
+a+='<div class="box"><b>جمع‌بندی دستیار هوشمند</b><p>این جمع‌بندی بر اساس گزینه‌ها و متن ثبت‌شده تهیه شده است. برای تشخیص قطعی، تعیین علت بیماری و تصمیم درمانی، ارزیابی پزشک لازم است.</p></div>';$('analysis').innerHTML=a;$('out').classList.add('show');$('out').scrollIntoView({behavior:'smooth'});
 });
 $('edit').addEventListener('click',()=>{$('out').classList.remove('show');$('f').scrollIntoView({behavior:'smooth'});});
 $('f').addEventListener('reset',()=>{$('out').classList.remove('show');});

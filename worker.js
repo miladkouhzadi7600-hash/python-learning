@@ -82,7 +82,7 @@ export default {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: env.OPENAI_MODEL || "gpt-6.2-astra",
+          model: env.OPENAI_MODEL || "gpt-4.1-mini",
           instructions,
           input: prompt,
           store: false,
@@ -100,7 +100,7 @@ export default {
       if (!answer) {
         return Response.json({ error: "پاسخ قابل‌خواندن از سرویس دریافت نشد." }, { status: 502, headers });
       }
-      return Response.json({ answer, model: result.model || env.OPENAI_MODEL || "gpt-6.2-astra" }, { headers });
+      return Response.json({ answer, model: result.model || env.OPENAI_MODEL || "gpt-4.1-mini" }, { headers });
     } catch {
       return Response.json({ error: "ارتباط با سرویس هوش مصنوعی برقرار نشد." }, { status: 502, headers });
     }

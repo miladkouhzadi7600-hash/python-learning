@@ -13,8 +13,7 @@
 <div class="field"><label for="duration">مدت شروع علائم</label><select id="duration"><option>امروز</option><option>۱ تا ۳ روز</option><option>۴ تا ۷ روز</option><option>بیش از یک هفته</option><option>بیش از یک ماه</option></select></div>
 </div>
 <div class="field"><label for="knownDisease">بیماری یا موضوع اصلی</label><select id="knownDisease"><option value="">انتخاب کنید</option><option>سرماخوردگی</option><option>تب و علائم همراه</option><option>علائم شبیه آنفلوانزا</option><option>حساسیت فصلی</option><option>مشکلات گوارشی</option><option>سردرد یا میگرن</option><option>رفلاکس معده</option><option>علائم ادراری</option><option>کم‌آبی بدن</option><option>سایر موارد</option></select></div>
-<div class="field"><label>انتخاب علائم رایج (اختیاری)</label><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><label><input class="symptom-choice" type="checkbox" value="تب" style="width:auto"> تب</label><label><input class="symptom-choice" type="checkbox" value="لرز" style="width:auto"> لرز</label><label><input class="symptom-choice" type="checkbox" value="سردرد" style="width:auto"> سردرد</label><label><input class="symptom-choice" type="checkbox" value="بدن‌درد" style="width:auto"> بدن‌درد</label><label><input class="symptom-choice" type="checkbox" value="گلودرد" style="width:auto"> گلودرد</label><label><input class="symptom-choice" type="checkbox" value="سرفه" style="width:auto"> سرفه</label><label><input class="symptom-choice" type="checkbox" value="آبریزش بینی" style="width:auto"> آبریزش بینی</label><label><input class="symptom-choice" type="checkbox" value="خستگی" style="width:auto"> خستگی</label><label><input class="symptom-choice" type="checkbox" value="تهوع" style="width:auto"> تهوع</label><label><input class="symptom-choice" type="checkbox" value="اسهال" style="width:auto"> اسهال</label></div></div>
-<div class="field"><label for="symptoms">علائم بیمار (اختیاری)</label><textarea id="symptoms" placeholder="در صورت تمایل علائم را شرح دهید..."></textarea><p class="muted">با انتخاب بیماری، علائم رایج به‌صورت پیشنهادی درج می‌شود؛ علائم واقعی را خود بیمار تأیید و اصلاح کند.</p></div>
+<div class="field"><label for="symptoms">علائم بیمار را شرح دهید</label><textarea id="symptoms" required placeholder="مثلاً از چه زمانی تب دارید؟ سرفه، گلودرد، سردرد یا درد دیگری دارید؟"></textarea><p class="muted">علائم واقعی را با جزئیات بنویسید. از روی متن به‌تنهایی تشخیص قطعی داده نمی‌شود.</p></div>
 <div class="grid">
 <div class="field"><label for="severity">شدت علائم از نظر شما</label><select id="severity"><option>خفیف</option><option>متوسط</option><option>شدید</option></select></div>
 <div class="field"><label for="history">بیماری‌های زمینه‌ای (اختیاری)</label><input id="history" placeholder="مثلاً دیابت، فشار خون یا آسم"></div>
@@ -22,9 +21,10 @@
 </div>
 <div class="actions"><button class="btn" type="submit">بررسی علائم و ساخت گزارش</button><button class="btn light" type="reset">پاک کردن اطلاعات</button></div>
 </form></section>
-<section class="card result" id="out"><h2>گزارش ارزیابی اولیه و راهنمای سلامت</h2><div id="details"></div><div id="analysis"></div>
-<div class="box"><b>نسخه نمایشی آزمایشی</b><div id="medReview">پس از ثبت اطلاعات، نمونه نمایشی ساخته می‌شود.</div><p class="danger"><b>هشدار:</b> نام‌ها و مقدارهای زیر ساختگی و صرفاً برای آزمایش عملکرد سایت هستند؛ داروی واقعی یا دستور مصرف نیستند و نباید تهیه یا مصرف شوند.</p></div>
-<div class="muted">این گزارش آموزشی است و نسخه پزشکی یا گواهی سلامت محسوب نمی‌شود.</div>
+<section class="card result" id="out"><h2>گزارش بیمار و برگه بررسی پزشکی</h2><div id="details"></div><div id="analysis"></div>
+<div class="box"><b>توضیحات خودکار درباره علائم</b><div id="medReview">پس از ثبت علائم، توضیحات ساخته می‌شود.</div></div>
+<div class="box"><b>برگه نسخه برای تکمیل پزشک یا داروساز</b><p>نام دارو: __________________________</p><p>مقدار و شکل دارو: __________________________</p><p>تعداد دفعات مصرف: __________________________</p><p>مدت مصرف: __________________________</p><p>دستور و ملاحظات: __________________________</p><p class="muted">این قسمت عمداً خالی است و باید پس از بررسی واقعی بیمار توسط فرد واجد صلاحیت تکمیل شود؛ نسخه یا دستور مصرف خودکار صادر نمی‌شود.</p></div>
+<div class="muted">این برگه گزارش خودکار علائم است، نه تشخیص قطعی، نظر امضاشده پزشک یا نسخه پزشکی.</div>
 <div class="actions no-print"><button class="btn" type="button" onclick="window.print()">چاپ یا ذخیره گزارش PDF</button><button class="btn light" type="button" id="edit">ویرایش اطلاعات</button></div></section>
 <section class="card"><h2>علائم هشدار اورژانسی</h2><div class="box danger">در صورت تنگی نفس شدید، درد یا فشار قفسه سینه، بیهوشی یا کاهش هوشیاری، تشنج، کبودی لب‌ها، ضعف ناگهانی یک سمت بدن، خونریزی شدید یا تورم زبان و گلو، منتظر گزارش سامانه نمانید و فوراً با اورژانس محل زندگی تماس بگیرید.</div><p class="muted">کودکان، سالمندان، افراد باردار و بیماران دارای بیماری زمینه‌ای ممکن است به ارزیابی زودتر نیاز داشته باشند.</p></section>
 <div class="footer">سامانه آزمایشی ثبت علائم · بدون وابستگی به نام پزشک یا مرکز درمانی</div>
@@ -43,8 +43,7 @@ const patterns=[
 ];
 const symptomMap={'تب و علائم همراه':['تب','لرز','سردرد','بدن‌درد','خستگی'],'سرماخوردگی':['آبریزش بینی','گرفتگی بینی','عطسه','گلودرد','سرفه'],'علائم شبیه آنفلوانزا':['تب','لرز','بدن درد','خستگی','سرفه'],'حساسیت فصلی':['عطسه','خارش چشم','آبریزش بینی','خارش بینی'],'مشکلات گوارشی':['تهوع','استفراغ','اسهال','دل درد'],'سردرد یا میگرن':['سردرد','تهوع','حساسیت به نور'],'رفلاکس معده':['سوزش سر دل','ترش کردن'],'علائم ادراری':['سوزش ادرار','تکرر ادرار','درد زیر شکم'],'کم‌آبی بدن':['تشنگی','خشکی دهان','ادرار تیره']};
 const medGuide={'تب و علائم همراه':'تب یک علامت است و به‌تنهایی علت بیماری را مشخص نمی‌کند؛ ثبت دمای اندازه‌گیری‌شده، مدت تب و علائم همراه برای ارزیابی اهمیت دارد.','سرماخوردگی':'بررسی نیاز به درمان علامتی و داروهای بدون نسخه متناسب با سن و شرایط بیمار.','علائم شبیه آنفلوانزا':'بررسی زمان شروع علائم، عوامل خطر و نیاز به ارزیابی یا درمان اختصاصی.','حساسیت فصلی':'بررسی احتمال داروهای ضدحساسیت و اسپری‌های بینی مناسب.','مشکلات گوارشی':'بررسی علت علائم، وضعیت آب بدن و ایمنی داروهای گوارشی.','سردرد یا میگرن':'بررسی علت سردرد، علائم هشدار و گزینه‌های تسکین درد.','رفلاکس معده':'بررسی اصلاح سبک زندگی و گزینه‌های دارویی کاهش اسید.','علائم ادراری':'بررسی آزمایش ادرار و ضرورت درمان عفونت؛ آنتی‌بیوتیک بدون ارزیابی توصیه نمی‌شود.','کم‌آبی بدن':'بررسی شدت کم‌آبی و نیاز به محلول خوراکی جبران آب و املاح.'};
-$('knownDisease').addEventListener('change',()=>{const d=$('knownDisease').value;if(symptomMap[d])$('symptoms').value=symptomMap[d].join('، ');});
-document.querySelectorAll('.symptom-choice').forEach(el=>el.addEventListener('change',()=>{const chosen=[...document.querySelectorAll('.symptom-choice:checked')].map(x=>x.value);$('symptoms').value=chosen.join('، ');}));
+
 const red=['تنگی نفس','نفس تنگی شدید','درد قفسه سینه','فشار قفسه سینه','بیهوشی','غش','گیجی شدید','تشنج','خونریزی شدید','کبودی لب','ضعف ناگهانی یک طرف بدن','تورم زبان','تورم گلو'];
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('f').addEventListener('submit',e=>{
@@ -55,18 +54,7 @@ let h='<p><b>سن:</b> '+safe($('age').value||'ثبت نشده')+'　<b>مدت �
 if($('knownDisease').value.trim())h+='<p><b>بیماری اعلام‌شده توسط بیمار:</b> '+safe($('knownDisease').value)+'</p>';\nif($('history').value.trim())h+='<p><b>بیماری زمینه‌ای:</b> '+safe($('history').value)+'</p>';\nif($('allergy').value.trim())h+='<p><b>حساسیت اعلام‌شده:</b> '+safe($('allergy').value)+'</p>';
 $('details').innerHTML=h;
 const d=$('knownDisease').value;
-const demoMap={
-'سرماخوردگی':[['داروی نمایشی A','۱ واحد ساختگی','۲ نوبت نمایشی در روز','۲ روز نمایشی','برای نمایش قالب نسخه']],
-'علائم شبیه آنفلوانزا':[['داروی نمایشی B','۱ واحد ساختگی','۱ نوبت نمایشی در روز','۳ روز نمایشی','برای نمایش قالب نسخه']],
-'حساسیت فصلی':[['داروی نمایشی C','۱ واحد ساختگی','۱ نوبت نمایشی در روز','۲ روز نمایشی','برای نمایش قالب نسخه']],
-'مشکلات گوارشی':[['داروی نمایشی D','۱ واحد ساختگی','۲ نوبت نمایشی در روز','۱ روز نمایشی','برای نمایش قالب نسخه']],
-'سردرد یا میگرن':[['داروی نمایشی E','۱ واحد ساختگی','۱ نوبت نمایشی در روز','۱ روز نمایشی','برای نمایش قالب نسخه']],
-'رفلاکس معده':[['داروی نمایشی F','۱ واحد ساختگی','۱ نوبت نمایشی در روز','۲ روز نمایشی','برای نمایش قالب نسخه']],
-'علائم ادراری':[['داروی نمایشی G','۱ واحد ساختگی','۱ نوبت نمایشی در روز','۱ روز نمایشی','برای نمایش قالب نسخه']],
-'کم‌آبی بدن':[['محلول نمایشی H','۱ واحد ساختگی','۱ نوبت نمایشی','۱ روز نمایشی','برای نمایش قالب نسخه']]
-};
-const demo=demoMap[d];
-$('medReview').innerHTML=demo?'<p><b>تشخیص/گروه انتخاب‌شده:</b> '+safe(d)+'</p><table style="width:100%;border-collapse:collapse;text-align:right"><tr><th>نام نمونه</th><th>مقدار ساختگی</th><th>دفعات نمایشی</th><th>مدت نمایشی</th></tr>'+demo.map(m=>'<tr>'+m.slice(0,4).map(v=>'<td style="border:1px solid #ccd9df;padding:7px">'+safe(v)+'</td>').join('')+'</tr>').join('')+'</table><p class="muted">این خروجی فقط برای آزمایش ظاهر نسخه است؛ داروها و دوزها واقعی نیستند.</p>':'<p>برای این مورد نمونه ساختگی تعریف نشده است. لطفاً یک مورد از فهرست انتخاب کنید.</p>';
+$('medReview').innerHTML='<p><b>بیماری انتخاب‌شده توسط بیمار:</b> '+safe(d||'مشخص نشده')+'</p><p><b>شرح خودکار:</b> '+(s?('بیمار این علائم را گزارش کرده است: '+safe(s)+'. این علائم می‌توانند علت‌های مختلفی داشته باشند و برای تشخیص نیاز به شرح حال و در صورت لزوم معاینه یا آزمایش است.'):'شرح علامتی وارد نشده است.')+'</p><p><b>ملاحظات دارویی:</b> سن، حساسیت‌ها، بیماری‌های زمینه‌ای و داروهای هم‌زمان باید پیش از انتخاب دارو بررسی شوند. این سامانه دارو یا مقدار مصرف پیشنهاد نمی‌کند.</p>';
 let a='';
 if(urgent.length)a+='<div class="box danger"><b>هشدار فوری:</b> عبارت‌های '+urgent.map(safe).join('، ')+' در متن دیده شد. فوراً از خدمات اورژانس کمک بگیرید.</div>';
 if(hits.length)a+='<div class="box"><b>الگوهای احتمالی برای آگاهی، نه تشخیص:</b><ul>'+hits.map(x=>'<li>'+safe(x.name)+'</li>').join('')+'</ul><span class="muted">این تطبیق ساده است؛ بیماری‌های مختلف علائم مشابه دارند و نتیجه قطعی نیست.</span></div>';

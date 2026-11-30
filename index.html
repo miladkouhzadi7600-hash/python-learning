@@ -24,14 +24,14 @@
 <section class="card result" id="out"><h2>گزارش ارزیابی توسط دستیار هوشمند پزشکی</h2><p class="muted">گزارش خودکار و آموزشی بر اساس اطلاعات انتخاب‌شده؛ این سامانه پزشک واقعی نیست و نسخه پزشکی معتبر صادر نمی‌کند.</p><div id="details"></div><div id="analysis"></div>
 <div class="box"><b>توضیحات خودکار درباره علائم</b><div id="medReview">پس از ثبت علائم، توضیحات ساخته می‌شود.</div></div>
 <div class="box"><b>اطلاعات دارویی بر اساس دسته دسترسی</b><div id="medicineInfo">پس از ثبت اطلاعات بیمار نمایش داده می‌شود.</div><p class="muted">وضعیت «بدون نسخه» در کشورها متفاوت است و به فرآورده و غلظت آن بستگی دارد. این فهرست آموزشی است، نه توصیه به مصرف شخصی. مقدار و مدت مصرف را از بروشور رسمی و داروساز بررسی کنید.</p></div>
-<div class="box"><b>بخش دارویی گزارش هوشمند</b><p>داروهای بدون نسخه و داروهای نیازمند نسخه همراه با کاربردها و هشدارهایشان در بخش «اطلاعات دارویی بر اساس دسته دسترسی» نمایش داده می‌شوند.</p><p>نام دارو، مقدار مصرف، دفعات و مدت درمان برای این بیمار تعیین نمی‌شود؛ این تصمیم به بررسی شرایط فرد و نظر پزشک یا داروساز نیاز دارد.</p></div>
+<div class="box"><b>گزارش تولیدشده با هوش مصنوعی واقعی</b><div id="aiStatus">برای فعال‌شدن تحلیل هوش مصنوعی، ابتدا نشانی Worker مستقرشده باید در تنظیمات سایت قرار بگیرد.</div><div id="aiOutput" style="white-space:pre-wrap;margin-top:10px"></div></div><div class="box"><b>بخش دارویی گزارش هوشمند</b><p>داروهای بدون نسخه و داروهای نیازمند نسخه همراه با کاربردها و هشدارهایشان در بخش «اطلاعات دارویی بر اساس دسته دسترسی» نمایش داده می‌شوند.</p><p>نام دارو، مقدار مصرف، دفعات و مدت درمان برای این بیمار تعیین نمی‌شود؛ این تصمیم به بررسی شرایط فرد و نظر پزشک یا داروساز نیاز دارد.</p></div>
 <div class="muted">این برگه گزارش خودکار علائم است، نه تشخیص قطعی، نظر امضاشده پزشک یا نسخه پزشکی.</div>
 <div class="actions no-print"><button class="btn" type="button" onclick="window.print()">چاپ یا ذخیره گزارش PDF</button><button class="btn light" type="button" id="edit">ویرایش اطلاعات</button></div></section>
 <section class="card"><h2>علائم هشدار اورژانسی</h2><div class="box danger">در صورت تنگی نفس شدید، درد یا فشار قفسه سینه، بیهوشی یا کاهش هوشیاری، تشنج، کبودی لب‌ها، ضعف ناگهانی یک سمت بدن، خونریزی شدید یا تورم زبان و گلو، منتظر گزارش سامانه نمانید و فوراً با اورژانس محل زندگی تماس بگیرید.</div><p class="muted">کودکان، سالمندان، افراد باردار و بیماران دارای بیماری زمینه‌ای ممکن است به ارزیابی زودتر نیاز داشته باشند.</p></section>
 <div class="footer">سامانه آزمایشی ثبت علائم · بدون وابستگی به نام پزشک یا مرکز درمانی</div>
 </main>
 <script>
-const $=x=>document.getElementById(x);
+const $=x=>document.getElementById(x);\n// پس از استقرار Worker در Cloudflare، نشانی آن را اینجا قرار دهید.\nconst AI_API_URL = ''; 
 const patterns=[
 ['علائم شبیه سرماخوردگی',['آبریزش بینی','گرفتگی بینی','عطسه','گلودرد','سرفه']],
 ['علائم شبیه آنفلوانزا یا عفونت ویروسی',['تب','لرز','بدن درد','درد عضلات','خستگی','سرفه']],
@@ -47,7 +47,7 @@ const medGuide={'تب و علائم همراه':'تب یک علامت است و 
 
 const red=['تنگی نفس','نفس تنگی شدید','درد قفسه سینه','فشار قفسه سینه','بیهوشی','غش','گیجی شدید','تشنج','خونریزی شدید','کبودی لب','ضعف ناگهانی یک طرف بدن','تورم زبان','تورم گلو'];
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('f').addEventListener('submit',e=>{
+$('f').addEventListener('submit',async e=>{
 e.preventDefault();const s=$('symptoms').value.trim(),t=s.toLocaleLowerCase('fa');
 const urgent=red.filter(x=>t.includes(x));
 const hits=patterns.map(p=>({name:p[0],n:p[1].filter(k=>t.includes(k)).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n);
@@ -65,6 +65,24 @@ if(hits.length)a+='<div class="box"><b>الگوهای احتمالی برای آ
 else a+='<div class="box">الگوی مشخصی در فهرست محدود این ابزار پیدا نشد. این موضوع بیماری را رد نمی‌کند.</div>';
 if($('severity').value==='شدید')a+='<div class="box danger">با توجه به شدید اعلام‌شدن علائم، دریافت ارزیابی پزشکی در اسرع وقت توصیه می‌شود.</div>';
 a+='<div class="box"><b>جمع‌بندی دستیار هوشمند</b><p>این جمع‌بندی بر اساس گزینه‌ها و متن ثبت‌شده تهیه شده است. برای تشخیص قطعی، تعیین علت بیماری و تصمیم درمانی، ارزیابی پزشک لازم است.</p></div>';$('analysis').innerHTML=a;$('out').classList.add('show');$('out').scrollIntoView({behavior:'smooth'});
+$('aiOutput').textContent='';
+if(!AI_API_URL){
+  $('aiStatus').textContent='اتصال هنوز فعال نشده است؛ Worker باید در Cloudflare مستقر شود و نشانی HTTPS آن در متغیر AI_API_URL همین فایل قرار بگیرد.';
+}else{
+  $('aiStatus').textContent='در حال دریافت گزارش از هوش مصنوعی…';
+  try{
+    const response=await fetch(AI_API_URL.replace(/\\/$/,'')+'/api/assessment',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({age:$('age').value,duration:$('duration').value,severity:$('severity').value,mainConcern:$('knownDisease').value,symptoms:s,history:$('history').value,allergies:$('allergy').value})
+    });
+    const payload=await response.json();
+    if(!response.ok) throw new Error(payload.error||'خطا در ارتباط با سرویس');
+    $('aiStatus').textContent='گزارش هوش مصنوعی دریافت شد. این متن تشخیص قطعی یا نسخه پزشکی نیست.';
+    $('aiOutput').textContent=payload.answer;
+  }catch(err){
+    $('aiStatus').textContent='اتصال برقرار نشد: '+err.message+' — بررسی نشانی Worker و Secretهای سرور لازم است.';
+  }
+}
 });
 $('edit').addEventListener('click',()=>{$('out').classList.remove('show');$('f').scrollIntoView({behavior:'smooth'});});
 $('f').addEventListener('reset',()=>{$('out').classList.remove('show');});
